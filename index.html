@@ -158,7 +158,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .nav{display:flex;align-items:center;gap:36px}
 .nav a{
   position:relative;font-size:.87rem;font-weight:500;color:var(--muted);
-  padding:6px 0;transition:color .3s var(--ease);
+  padding:6px 0;white-space:nowrap;transition:color .3s var(--ease);
 }
 .nav a::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
@@ -472,7 +472,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .empty b{display:block;color:var(--muted);margin-bottom:6px;font-weight:500}
 
 /* ---------- 10. Charity (재능기부) ---------- */
-.charity{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,4.4vw,56px);align-items:start}
+.charity,.quote{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,4.4vw,56px);align-items:start}
 .charity-steps{margin-bottom:clamp(30px,3.8vw,46px)}
 .story-box{
   margin-bottom:clamp(30px,3.8vw,46px);padding:clamp(22px,2.6vw,30px);
@@ -490,7 +490,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .pick-note{font-size:.73rem;color:var(--dim);line-height:1.7;margin-top:14px}
 .pick-note b{color:var(--muted);font-weight:500}
 
-.charity-card{
+.charity-card,.quote-card{
   position:sticky;top:calc(var(--header-h) + 20px);
   border:1px solid rgba(212,175,55,.28);border-radius:var(--radius);
   background:
@@ -514,6 +514,13 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .story-sample .q{display:block;font-size:.82rem;color:var(--muted);line-height:1.75}
 .story-sample__meta{font-size:.72rem;color:var(--dim);margin-top:10px;line-height:1.65}
 .story-sample__meta b{color:var(--muted);font-weight:500}
+/* ---------- 10b. Quote (견적·상담) ---------- */
+.quote-steps{margin-top:20px;border-top:1px solid var(--line);list-style:none}
+.quote-steps li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.79rem;color:var(--dim);line-height:1.65}
+.quote-steps .n{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--gold);padding-top:3px}
+.quote-steps .v b{display:block;color:var(--ink);font-weight:600;font-size:.85rem;margin-bottom:2px}
+.quote-note{margin-top:16px;padding:14px 16px;border:1px dashed rgba(212,175,55,.32);border-radius:2px;background:rgba(212,175,55,.05);font-size:.76rem;color:var(--dim);line-height:1.7}
+.quote-note a{color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.4);padding-bottom:1px}
 
 .panel{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,#141418,#0C0C10);padding:clamp(24px,3vw,34px)}
 .fieldset{margin-bottom:30px}
@@ -653,9 +660,12 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 [data-reveal][data-delay="4"]{transition-delay:.32s}
 
 /* ---------- 14. Responsive ---------- */
-@media (max-width:1080px){
-  .nav{gap:26px}
+@media (max-width:1240px){
   .header-tel{display:none}
+}
+@media (max-width:1080px){
+  .nav{gap:22px}
+  .nav a{font-size:.82rem}
 }
 @media (max-width:960px){
   :root{--header-h:66px}
@@ -673,8 +683,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   .stat:nth-child(n+3){border-top:1px solid var(--line);margin-top:6px;padding-top:22px}
   .promises{grid-template-columns:1fr}
   .warranty{grid-template-columns:1fr;gap:40px}
-  .charity{grid-template-columns:1fr;gap:22px}
-  .charity-card{position:static}
+  .charity,.quote{grid-template-columns:1fr;gap:22px}
+  .charity-card,.quote-card{position:static}
   .story-list{grid-template-columns:1fr;gap:0}
   .footer__grid{grid-template-columns:1fr 1fr;gap:34px}
   .footer__brand{grid-column:1 / -1}
@@ -745,7 +755,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   </defs>
 </svg>
 
-<a class="skip" href="#promise">본문으로 바로가기</a>
+<a class="skip" href="#charity">본문으로 바로가기</a>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="siteHeader">
@@ -764,10 +774,11 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
+      <a href="#charity">무료시공</a>
       <a href="#promise">2°라인의 약속</a>
       <a href="#warranty">품질보증서</a>
       <a href="#board">A/S 현황</a>
-      <a href="#charity">재능기부</a>
+      <a href="#quote">견적·상담</a>
     </nav>
 
     <div class="header-actions">
@@ -775,7 +786,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <svg width="15" height="15" aria-hidden="true"><use href="#i-phone"/></svg>
         0000-0000
       </span>
-      <a class="btn btn--gold btn--sm" href="#charity">무료시공 사연 신청</a>
+      <a class="btn btn--ghost btn--sm" href="#quote">견적·상담</a>
+      <a class="btn btn--gold btn--sm" href="#charity">무료시공 신청</a>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button>
     </div>
   </div>
@@ -783,12 +795,14 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 
 <!-- mobile drawer -->
 <div class="drawer" id="drawer" aria-hidden="true">
-  <a class="drawer__link" href="#promise">2°라인의 약속 <small>01</small></a>
-  <a class="drawer__link" href="#warranty">품질보증서 <small>02</small></a>
-  <a class="drawer__link" href="#board">A/S 진행 현황 <small>03</small></a>
-  <a class="drawer__link" href="#charity">재능기부 사연 신청 <small>04</small></a>
+  <a class="drawer__link" href="#charity">무료시공 사연 신청 <small>01</small></a>
+  <a class="drawer__link" href="#promise">2°라인의 약속 <small>02</small></a>
+  <a class="drawer__link" href="#warranty">품질보증서 <small>03</small></a>
+  <a class="drawer__link" href="#board">A/S 진행 현황 <small>04</small></a>
+  <a class="drawer__link" href="#quote">견적·상담 신청 <small>05</small></a>
   <div class="drawer__foot">
     <a class="btn btn--gold" href="#charity">무료시공 사연 신청 <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn--ghost" href="#quote">견적·상담 요청</a>
     <a class="btn btn--ghost" href="tel:0000-0000">전화 상담 0000-0000</a>
   </div>
 </div>
@@ -813,7 +827,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         </p>
         <div class="hero__cta" data-reveal data-delay="3">
           <a class="btn btn--gold" href="#charity">무료시공 사연 신청 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--ghost" href="#board">A/S 진행 현황 보기</a>
+          <a class="btn btn--ghost" href="#quote">견적·상담 요청</a>
         </div>
         <ul class="hero__notes" data-reveal data-delay="4">
           <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg>공식 품질보증서 발급</li>
@@ -898,188 +912,12 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   </div>
 </section>
 
-<!-- ============ PROMISE ============ -->
-<section class="section" id="promise" aria-labelledby="promiseTitle">
-  <div class="container">
-    <div class="section-head section-head--split">
-      <div data-reveal>
-        <span class="eyebrow"><span class="num">01</span> Our Promise</span>
-        <h2 class="h2" id="promiseTitle">잘하는 시공은 기본,<br><strong>2°라인만의 3가지 약속</strong></h2>
-      </div>
-      <p class="lede" data-reveal data-delay="1">
-        줄눈은 한 번 시공하면 몇 년을 쓰는 마감입니다. 그래서 2°라인은 시공 이후의 일까지
-        브랜드의 일부로 봅니다. 보증서, 공개된 A/S 기록, 전국 동일 기준 — 세 가지로 약속을 지킵니다.
-      </p>
-    </div>
-
-    <div class="promises">
-      <article class="promise" data-reveal>
-        <span class="promise__no">PROMISE 01</span>
-        <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>
-        <h3>공식 품질보증서 발급</h3>
-        <p>모든 시공에 고유 보증번호가 담긴 공식 품질보증서를 발급합니다. 시공 부위와 사용 자재, 보증 기간을 문서로 남겨 <b>1년 무상 A/S</b>를 보증합니다.</p>
-        <span class="promise__tag">보증번호로 언제든 확인</span>
-      </article>
-
-      <article class="promise" data-reveal data-delay="1">
-        <span class="promise__no">PROMISE 02</span>
-        <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg>
-        <h3>고객의 소리 · A/S 투명 공개</h3>
-        <p>접수완료 → 처리중 → 처리완료. 모든 A/S를 게시판에 그대로 공개합니다. 잘된 점만이 아니라 <b>보완한 기록까지</b> 남기기 때문에, 맡기기 전에 확인할 수 있습니다.</p>
-        <span class="promise__tag">실시간 진행 현황 공개</span>
-      </article>
-
-      <article class="promise" data-reveal data-delay="2">
-        <span class="promise__no">PROMISE 03</span>
-        <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
-        <h3>전국 동일 기준 책임 시공</h3>
-        <p>서울이든 제주든 같은 자재, 같은 공정, 같은 마감 기준. 지역에 따른 <b>추가 요금 없이</b> 동일한 조건으로 시공하고 책임집니다.</p>
-        <span class="promise__tag">17개 시·도 직영 시공</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WARRANTY ============ -->
-<section class="section section-line" id="warranty" aria-labelledby="warrantyTitle">
-  <div class="container">
-    <div class="warranty">
-      <div>
-        <span class="eyebrow" data-reveal><span class="num">02</span> Warranty</span>
-        <h2 class="h2" id="warrantyTitle" data-reveal data-delay="1">시공이 끝나도,<br><strong>보증은 시작</strong>됩니다</h2>
-        <p class="lede" data-reveal data-delay="2">
-          구두 약속이 아니라 문서로 남깁니다. 고객 한 분 한 분에게 고유 보증번호를 발급하고,
-          보증 기간 안의 하자는 비용 없이 다시 책임집니다.
-        </p>
-
-        <ul class="warranty__points" data-reveal data-delay="3">
-          <li>
-            <span class="k">NO.</span>
-            <span class="v"><b>보증번호로 확인</b>시공 부위·자재·시공일·보증 기간을 명시한 보증번호를 발급합니다.</span>
-          </li>
-          <li>
-            <span class="k">1YEAR</span>
-            <span class="v"><b>1년 무상 A/S</b>보증 기간 내 하자는 재시공 또는 보수로 처리하며, 비용을 받지 않습니다.</span>
-          </li>
-          <li>
-            <span class="k">NATION</span>
-            <span class="v"><b>전국 어디서나</b>본사 고객센터 한 곳에서 접수하면 해당 지역 담당자가 방문합니다.</span>
-          </li>
-        </ul>
-
-        <div class="switcher" role="tablist" aria-label="보증서 예시 선택" data-reveal data-delay="4">
-          <button type="button" role="tab" id="certTab0" aria-selected="true" aria-controls="certPanel" data-cert="0">욕실 · 코킹</button>
-          <button type="button" role="tab" id="certTab1" aria-selected="false" aria-controls="certPanel" data-cert="1">주방 · 현관</button>
-          <button type="button" role="tab" id="certTab2" aria-selected="false" aria-controls="certPanel" data-cert="2">상업 공간</button>
-        </div>
-      </div>
-
-      <div class="cert-wrap" data-reveal data-delay="1">
-        <div class="cert" id="certPanel" role="tabpanel" aria-labelledby="certTab0">
-          <div class="cert__body">
-            <div class="cert__top">
-              <div class="cert__brand">
-                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                  <rect x="1" y="1" width="38" height="38" rx="2" stroke="currentColor" stroke-opacity=".4"/>
-                  <path d="M8 32 32 26.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M8 32 33.4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".55"/>
-                  <circle cx="8" cy="32" r="1.9" fill="currentColor"/>
-                </svg>
-                <span>2°LINE</span>
-              </div>
-              <div class="cert__kind">
-                <strong>공식 품질보증서</strong>
-                <em>CERTIFICATE OF WARRANTY</em>
-              </div>
-            </div>
-
-            <div class="cert__no">
-              <span class="label">보증번호 / NO.</span>
-              <span class="value" id="certNo">2L-2026-0417-B1</span>
-            </div>
-
-            <dl class="cert__rows" id="certRows">
-              <div class="cert__row"><dt>시공처</dt><dd id="certSite">경기 성남시 분당구 · 32평 아파트<span class="sub">고객명 김*수</span></dd></div>
-              <div class="cert__row"><dt>시공 부위</dt><dd id="certPart">공용 욕실 · 안방 욕실 줄눈 및 코킹</dd></div>
-              <div class="cert__row"><dt>사용 자재</dt><dd id="certMat">친환경 에폭시 (무독성·항균)</dd></div>
-              <div class="cert__row"><dt>시공일</dt><dd id="certDate">2026. 04. 17</dd></div>
-              <div class="cert__row"><dt>보증 기간</dt><dd id="certTerm">2026. 04. 17 ~ 2027. 04. 16<span class="sub">1년 무상 A/S</span></dd></div>
-            </dl>
-
-            <div class="cert__foot">
-              <div class="lines">
-                <b>전국 고객센터</b> 0000-0000 (평일 09:00 – 18:00)<br>
-                <b>발급</b> 2°라인 (이도라인) · 대표 장이도
-              </div>
-              <svg class="seal" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                <circle cx="50" cy="50" r="47" stroke="currentColor" stroke-width="1" opacity=".45"/>
-                <circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width=".7" stroke-dasharray="1 3.2" opacity=".75"/>
-                <circle cx="50" cy="50" r="33" stroke="currentColor" stroke-width=".7" opacity=".45"/>
-                <text x="50" y="45" text-anchor="middle" font-size="14" fill="currentColor" font-family="Georgia,serif">2°</text>
-                <text x="50" y="59" text-anchor="middle" font-size="5.4" fill="currentColor" letter-spacing="1.6" font-family="monospace">WARRANTY</text>
-                <path d="M31 64h38" stroke="currentColor" stroke-width=".6" opacity=".6"/>
-                <text x="50" y="73" text-anchor="middle" font-size="4.4" fill="currentColor" letter-spacing="1.2" font-family="monospace">CERTIFIED</text>
-              </svg>
-            </div>
-          </div>
-          <span class="stamp" id="certStamp">정품 확인 완료</span>
-        </div>
-
-        <div class="cert-actions">
-          <button class="btn btn--ghost btn--sm" type="button" id="verifyBtn">보증서 진위 확인</button>
-          <span class="cert-hint">시공 고객에게는 실물 보증서와 동일한 내용이 발급됩니다.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ A/S BOARD ============ -->
-<section class="section section-line board" id="board" aria-labelledby="boardTitle">
-  <div class="container">
-    <div class="section-head section-head--split">
-      <div data-reveal>
-        <span class="eyebrow"><span class="num">03</span> Transparent A/S</span>
-        <h2 class="h2" id="boardTitle">고객의 소리,<br><strong>숨김 없이</strong> 공개합니다</h2>
-      </div>
-      <p class="lede" data-reveal data-delay="1">
-        다른 곳은 잘된 시공만 보여줍니다. 2°라인은 A/S가 들어온 순간부터 완료되는 순간까지
-        전부 게시합니다. 지금 이 시간에도 몇 건이 움직이고 있습니다.
-      </p>
-    </div>
-
-    <div class="board__head">
-      <div class="tabs" role="tablist" aria-label="A/S 상태 필터">
-        <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="postList" data-filter="all">전체 <span class="count" data-count-for="all">0</span></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="postList" data-filter="received">접수완료 <span class="count" data-count-for="received">0</span></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="postList" data-filter="progress">처리중 <span class="count" data-count-for="progress">0</span></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="postList" data-filter="done">처리완료 <span class="count" data-count-for="done">0</span></button>
-      </div>
-      <button class="btn btn--gold btn--sm" type="button" id="openAsModal">
-        <svg width="15" height="15" aria-hidden="true"><use href="#i-chat"/></svg>
-        고객의 소리 / A/S 접수
-      </button>
-    </div>
-
-    <div class="posts" id="postList" role="tabpanel" aria-live="polite" aria-label="A/S 접수 목록"></div>
-    <div class="empty" id="boardEmpty" hidden><b>해당 상태의 접수가 없습니다.</b>다른 상태를 선택해 보세요.</div>
-
-    <div class="board__foot">
-      <p class="board__note">
-        게시된 사례는 실제 시공·A/S 기록을 바탕으로 개인정보를 비식별 처리한 예시입니다.
-        접수된 고객의 소리는 접수 순서대로 공개되며, 진행 단계는 담당자 확인 후 갱신됩니다.
-      </p>
-      <a class="post__link" href="#charity">매월 무료시공 재능기부 보기 <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-
 <!-- ============ CHARITY (재능기부) ============ -->
 <section class="section section-line" id="charity" aria-labelledby="charityTitle">
   <div class="container">
     <div class="section-head section-head--split">
       <div data-reveal>
-        <span class="eyebrow"><span class="num">04</span> Talent Donation</span>
+        <span class="eyebrow"><span class="num">01</span> Talent Donation</span>
         <h2 class="h2" id="charityTitle">매월 한 가구,<br><strong>사연으로 만나는 무료시공</strong></h2>
       </div>
       <p class="lede" data-reveal data-delay="1">
@@ -1293,6 +1131,367 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
     </div>
   </div>
 </section>
+
+<!-- ============ PROMISE ============ -->
+<section class="section section-line" id="promise" aria-labelledby="promiseTitle">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <span class="eyebrow"><span class="num">02</span> Our Promise</span>
+        <h2 class="h2" id="promiseTitle">잘하는 시공은 기본,<br><strong>2°라인만의 3가지 약속</strong></h2>
+      </div>
+      <p class="lede" data-reveal data-delay="1">
+        줄눈은 한 번 시공하면 몇 년을 쓰는 마감입니다. 그래서 2°라인은 시공 이후의 일까지
+        브랜드의 일부로 봅니다. 보증서, 공개된 A/S 기록, 전국 동일 기준 — 세 가지로 약속을 지킵니다.
+      </p>
+    </div>
+
+    <div class="promises">
+      <article class="promise" data-reveal>
+        <span class="promise__no">PROMISE 01</span>
+        <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>
+        <h3>공식 품질보증서 발급</h3>
+        <p>모든 시공에 고유 보증번호가 담긴 공식 품질보증서를 발급합니다. 시공 부위와 사용 자재, 보증 기간을 문서로 남겨 <b>1년 무상 A/S</b>를 보증합니다.</p>
+        <span class="promise__tag">보증번호로 언제든 확인</span>
+      </article>
+
+      <article class="promise" data-reveal data-delay="1">
+        <span class="promise__no">PROMISE 02</span>
+        <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg>
+        <h3>고객의 소리 · A/S 투명 공개</h3>
+        <p>접수완료 → 처리중 → 처리완료. 모든 A/S를 게시판에 그대로 공개합니다. 잘된 점만이 아니라 <b>보완한 기록까지</b> 남기기 때문에, 맡기기 전에 확인할 수 있습니다.</p>
+        <span class="promise__tag">실시간 진행 현황 공개</span>
+      </article>
+
+      <article class="promise" data-reveal data-delay="2">
+        <span class="promise__no">PROMISE 03</span>
+        <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
+        <h3>전국 동일 기준 책임 시공</h3>
+        <p>서울이든 제주든 같은 자재, 같은 공정, 같은 마감 기준. 지역에 따른 <b>추가 요금 없이</b> 동일한 조건으로 시공하고 책임집니다.</p>
+        <span class="promise__tag">17개 시·도 직영 시공</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WARRANTY ============ -->
+<section class="section section-line" id="warranty" aria-labelledby="warrantyTitle">
+  <div class="container">
+    <div class="warranty">
+      <div>
+        <span class="eyebrow" data-reveal><span class="num">03</span> Warranty</span>
+        <h2 class="h2" id="warrantyTitle" data-reveal data-delay="1">시공이 끝나도,<br><strong>보증은 시작</strong>됩니다</h2>
+        <p class="lede" data-reveal data-delay="2">
+          구두 약속이 아니라 문서로 남깁니다. 고객 한 분 한 분에게 고유 보증번호를 발급하고,
+          보증 기간 안의 하자는 비용 없이 다시 책임집니다.
+        </p>
+
+        <ul class="warranty__points" data-reveal data-delay="3">
+          <li>
+            <span class="k">NO.</span>
+            <span class="v"><b>보증번호로 확인</b>시공 부위·자재·시공일·보증 기간을 명시한 보증번호를 발급합니다.</span>
+          </li>
+          <li>
+            <span class="k">1YEAR</span>
+            <span class="v"><b>1년 무상 A/S</b>보증 기간 내 하자는 재시공 또는 보수로 처리하며, 비용을 받지 않습니다.</span>
+          </li>
+          <li>
+            <span class="k">NATION</span>
+            <span class="v"><b>전국 어디서나</b>본사 고객센터 한 곳에서 접수하면 해당 지역 담당자가 방문합니다.</span>
+          </li>
+        </ul>
+
+        <div class="switcher" role="tablist" aria-label="보증서 예시 선택" data-reveal data-delay="4">
+          <button type="button" role="tab" id="certTab0" aria-selected="true" aria-controls="certPanel" data-cert="0">욕실 · 코킹</button>
+          <button type="button" role="tab" id="certTab1" aria-selected="false" aria-controls="certPanel" data-cert="1">주방 · 현관</button>
+          <button type="button" role="tab" id="certTab2" aria-selected="false" aria-controls="certPanel" data-cert="2">상업 공간</button>
+        </div>
+      </div>
+
+      <div class="cert-wrap" data-reveal data-delay="1">
+        <div class="cert" id="certPanel" role="tabpanel" aria-labelledby="certTab0">
+          <div class="cert__body">
+            <div class="cert__top">
+              <div class="cert__brand">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="38" height="38" rx="2" stroke="currentColor" stroke-opacity=".4"/>
+                  <path d="M8 32 32 26.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M8 32 33.4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".55"/>
+                  <circle cx="8" cy="32" r="1.9" fill="currentColor"/>
+                </svg>
+                <span>2°LINE</span>
+              </div>
+              <div class="cert__kind">
+                <strong>공식 품질보증서</strong>
+                <em>CERTIFICATE OF WARRANTY</em>
+              </div>
+            </div>
+
+            <div class="cert__no">
+              <span class="label">보증번호 / NO.</span>
+              <span class="value" id="certNo">2L-2026-0417-B1</span>
+            </div>
+
+            <dl class="cert__rows" id="certRows">
+              <div class="cert__row"><dt>시공처</dt><dd id="certSite">경기 성남시 분당구 · 32평 아파트<span class="sub">고객명 김*수</span></dd></div>
+              <div class="cert__row"><dt>시공 부위</dt><dd id="certPart">공용 욕실 · 안방 욕실 줄눈 및 코킹</dd></div>
+              <div class="cert__row"><dt>사용 자재</dt><dd id="certMat">친환경 에폭시 (무독성·항균)</dd></div>
+              <div class="cert__row"><dt>시공일</dt><dd id="certDate">2026. 04. 17</dd></div>
+              <div class="cert__row"><dt>보증 기간</dt><dd id="certTerm">2026. 04. 17 ~ 2027. 04. 16<span class="sub">1년 무상 A/S</span></dd></div>
+            </dl>
+
+            <div class="cert__foot">
+              <div class="lines">
+                <b>전국 고객센터</b> 0000-0000 (평일 09:00 – 18:00)<br>
+                <b>발급</b> 2°라인 (이도라인) · 대표 장이도
+              </div>
+              <svg class="seal" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="47" stroke="currentColor" stroke-width="1" opacity=".45"/>
+                <circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width=".7" stroke-dasharray="1 3.2" opacity=".75"/>
+                <circle cx="50" cy="50" r="33" stroke="currentColor" stroke-width=".7" opacity=".45"/>
+                <text x="50" y="45" text-anchor="middle" font-size="14" fill="currentColor" font-family="Georgia,serif">2°</text>
+                <text x="50" y="59" text-anchor="middle" font-size="5.4" fill="currentColor" letter-spacing="1.6" font-family="monospace">WARRANTY</text>
+                <path d="M31 64h38" stroke="currentColor" stroke-width=".6" opacity=".6"/>
+                <text x="50" y="73" text-anchor="middle" font-size="4.4" fill="currentColor" letter-spacing="1.2" font-family="monospace">CERTIFIED</text>
+              </svg>
+            </div>
+          </div>
+          <span class="stamp" id="certStamp">정품 확인 완료</span>
+        </div>
+
+        <div class="cert-actions">
+          <button class="btn btn--ghost btn--sm" type="button" id="verifyBtn">보증서 진위 확인</button>
+          <span class="cert-hint">시공 고객에게는 실물 보증서와 동일한 내용이 발급됩니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A/S BOARD ============ -->
+<section class="section section-line board" id="board" aria-labelledby="boardTitle">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <span class="eyebrow"><span class="num">04</span> Transparent A/S</span>
+        <h2 class="h2" id="boardTitle">고객의 소리,<br><strong>숨김 없이</strong> 공개합니다</h2>
+      </div>
+      <p class="lede" data-reveal data-delay="1">
+        다른 곳은 잘된 시공만 보여줍니다. 2°라인은 A/S가 들어온 순간부터 완료되는 순간까지
+        전부 게시합니다. 지금 이 시간에도 몇 건이 움직이고 있습니다.
+      </p>
+    </div>
+
+    <div class="board__head">
+      <div class="tabs" role="tablist" aria-label="A/S 상태 필터">
+        <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="postList" data-filter="all">전체 <span class="count" data-count-for="all">0</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="postList" data-filter="received">접수완료 <span class="count" data-count-for="received">0</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="postList" data-filter="progress">처리중 <span class="count" data-count-for="progress">0</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="postList" data-filter="done">처리완료 <span class="count" data-count-for="done">0</span></button>
+      </div>
+      <button class="btn btn--gold btn--sm" type="button" id="openAsModal">
+        <svg width="15" height="15" aria-hidden="true"><use href="#i-chat"/></svg>
+        고객의 소리 / A/S 접수
+      </button>
+    </div>
+
+    <div class="posts" id="postList" role="tabpanel" aria-live="polite" aria-label="A/S 접수 목록"></div>
+    <div class="empty" id="boardEmpty" hidden><b>해당 상태의 접수가 없습니다.</b>다른 상태를 선택해 보세요.</div>
+
+    <div class="board__foot">
+      <p class="board__note">
+        게시된 사례는 실제 시공·A/S 기록을 바탕으로 개인정보를 비식별 처리한 예시입니다.
+        접수된 고객의 소리는 접수 순서대로 공개되며, 진행 단계는 담당자 확인 후 갱신됩니다.
+      </p>
+      <a class="post__link" href="#charity">매월 무료시공 재능기부 보기 <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ QUOTE (견적·상담) ============ -->
+<section class="section section-line" id="quote" aria-labelledby="quoteTitle">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <span class="eyebrow"><span class="num">05</span> Estimate &amp; Consult</span>
+        <h2 class="h2" id="quoteTitle">공사 전에,<br><strong>정확한 견적부터</strong></h2>
+      </div>
+      <p class="lede" data-reveal data-delay="1">
+        시공할 공간과 지금 상태를 알려 주시면 담당자가 확인 후 24시간 안에 연락드립니다.
+        방문 견적은 무료이고, 견적을 받은 뒤 진행하지 않으셔도 비용은 없습니다.
+      </p>
+    </div>
+
+    <div class="quote">
+      <!-- 견적·상담 요청 폼 -->
+      <form class="panel" id="quoteForm" novalidate>
+        <div class="fieldset">
+          <div class="fieldset__head">
+            <span class="fieldset__title"><span>01</span>연락 정보</span>
+            <span class="fieldset__hint">담당자가 24시간 내 연락드립니다</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px">
+            <div>
+              <label class="input-label" for="qName">성함</label>
+              <input class="input" id="qName" name="name" type="text" placeholder="홍길동" autocomplete="name" required>
+            </div>
+            <div>
+              <label class="input-label" for="qPhone">연락처</label>
+              <input class="input" id="qPhone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="input-label" for="qRegion">시공 지역 (시·도)</label>
+              <select class="select" id="qRegion" name="region" required>
+                <option value="">시·도 선택</option>
+                <option value="서울">서울특별시</option>
+                <option value="경기">경기도</option>
+                <option value="인천">인천광역시</option>
+                <option value="부산">부산광역시</option>
+                <option value="대구">대구광역시</option>
+                <option value="광주">광주광역시</option>
+                <option value="대전">대전광역시</option>
+                <option value="울산">울산광역시</option>
+                <option value="세종">세종특별자치시</option>
+                <option value="강원">강원특별자치도</option>
+                <option value="충북">충청북도</option>
+                <option value="충남">충청남도</option>
+                <option value="전북">전북특별자치도</option>
+                <option value="전남">전라남도</option>
+                <option value="경북">경상북도</option>
+                <option value="경남">경상남도</option>
+                <option value="제주">제주특별자치도</option>
+              </select>
+            </div>
+            <div>
+              <label class="input-label" for="qSite">상세 지역 · 평수</label>
+              <input class="input" id="qSite" name="site" type="text" placeholder="예) 성남시 분당구 정자동 · 32평 아파트">
+            </div>
+          </div>
+        </div>
+
+        <div class="fieldset">
+          <div class="fieldset__head">
+            <span class="fieldset__title"><span>02</span>시공 공간</span>
+            <span class="fieldset__hint">여러 개 선택 가능</span>
+          </div>
+          <div class="chips" id="qSpaces">
+            <button class="chip" type="button" aria-pressed="false" data-space="공용 욕실">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>공용 욕실
+            </button>
+            <button class="chip" type="button" aria-pressed="false" data-space="안방 욕실">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>안방 욕실
+            </button>
+            <button class="chip" type="button" aria-pressed="false" data-space="주방">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>주방
+            </button>
+            <button class="chip" type="button" aria-pressed="false" data-space="현관">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>현관
+            </button>
+            <button class="chip" type="button" aria-pressed="false" data-space="베란다">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>베란다
+            </button>
+            <button class="chip" type="button" aria-pressed="false" data-space="거실/복도">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>거실 / 복도
+            </button>
+            <button class="chip" type="button" aria-pressed="false" data-space="상업 공간">
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>상업 공간
+            </button>
+          </div>
+        </div>
+
+        <div class="fieldset">
+          <div class="fieldset__head">
+            <span class="fieldset__title"><span>03</span>시공 내용 · 참고사항</span>
+            <span class="fieldset__hint">5자 이상</span>
+          </div>
+          <textarea class="textarea" id="qNote" name="note" style="min-height:112px" placeholder="예) 입주 6년 차 아파트 욕실 줄눈이 검게 변했습니다. 곰팡이 제거와 줄눈 교체를 함께 하고 싶고, 주말 방문이 가능한지 궁금합니다." required></textarea>
+          <div class="grid-2" style="margin-top:12px">
+            <div>
+              <label class="input-label" for="qWhen">방문 희망 시기</label>
+              <select class="select" id="qWhen" name="when">
+                <option value="일정 미정">일정 미정 · 상담 먼저</option>
+                <option value="가능한 빨리">가능한 빨리</option>
+                <option value="1주 이내">1주 이내</option>
+                <option value="2주 이내">2주 이내</option>
+                <option value="한 달 이내">한 달 이내</option>
+              </select>
+            </div>
+            <div>
+              <label class="input-label" for="qTime">상담 희망 시간</label>
+              <select class="select" id="qTime" name="time">
+                <option value="무관">무관</option>
+                <option value="오전 (09:00 – 12:00)">오전 (09:00 – 12:00)</option>
+                <option value="오후 (12:00 – 18:00)">오후 (12:00 – 18:00)</option>
+                <option value="문자로 부탁드립니다">문자로 부탁드립니다</option>
+              </select>
+            </div>
+          </div>
+          <label class="consent" for="qConsent" style="margin-top:14px">
+            <input type="checkbox" id="qConsent">
+            <span>견적·상담 진행을 위한 <b>개인정보 수집·이용</b>(성함, 연락처, 지역)에 동의합니다. 상담 목적으로만 사용하고 완료 후 파기합니다.</span>
+          </label>
+          <p class="form-msg" id="qMsg" role="status" aria-live="polite"></p>
+          <button class="btn btn--gold btn--block" type="submit">
+            견적·상담 신청 <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <p class="pick-note">
+            무료시공(재능기부) 사연 신청과는 별개입니다. 일반 시공 견적·상담은 이 폼으로 접수해 주세요.
+            지금은 파일 한 장으로 만든 시연용 페이지라, 신청 내용은 <b>이 브라우저에만 저장</b>됩니다.
+          </p>
+        </div>
+      </form>
+
+      <!-- 상담 안내 -->
+      <aside class="quote-card" aria-label="견적·상담 안내">
+        <div class="charity-card__head">
+          <span class="t">Estimate &amp; Consult</span>
+          <span class="badge" style="padding:4px 10px;font-size:.66rem">상담 접수 중</span>
+        </div>
+
+        <div class="charity-card__body" id="quoteMain">
+          <div class="round-k">간편 견적·상담</div>
+          <div class="round-v">24시간 내<em>1차 연락</em></div>
+
+          <div class="charity-facts">
+            <div><span>방문 견적</span><b>무료</b></div>
+            <div><span>지역 추가요금</span><b>없음</b></div>
+            <div><span>견적서</span><b>방문 확인 후 안내</b></div>
+            <div><span>품질보증서</span><b>시공 시 발급</b></div>
+          </div>
+
+          <ol class="quote-steps">
+            <li><span class="n">01</span><span class="v"><b>상담 접수</b>공간과 시공 내용을 남겨 주시면 담당자가 확인합니다.</span></li>
+            <li><span class="n">02</span><span class="v"><b>방문 · 현장 확인</b>줄눈 상태와 면적을 실측합니다. 방문 비용은 없습니다.</span></li>
+            <li><span class="n">03</span><span class="v"><b>견적서 안내</b>자재와 공정을 정리한 견적서를 보내 드립니다. 진행 여부는 그 뒤에 정하셔도 됩니다.</span></li>
+          </ol>
+
+          <p class="quote-note">
+            비용 부담 때문에 시공을 미뤄 오셨다면
+            <a href="#charity">매월 무료시공 재능기부</a>도 확인해 보세요.
+          </p>
+        </div>
+
+        <div class="done-panel" id="quoteDone" role="status" aria-live="polite">
+          <div class="ok-ring"><svg width="26" height="26" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <h4>견적·상담 신청이 접수되었습니다</h4>
+          <p>담당자가 확인 후 24시간 내에<br>남겨 주신 번호로 연락드립니다.</p>
+          <span class="code" id="quoteCode">Q-00000000-0000</span>
+          <div class="done-summary" id="quoteSummary"></div>
+          <button class="btn btn--ghost btn--sm btn--block" type="button" id="quoteReset">견적·상담 새로 신청하기</button>
+        </div>
+
+        <ul class="trust-mini">
+          <li><svg width="14" height="14" aria-hidden="true"><use href="#i-shield"/></svg>시공 시 공식 품질보증서 발급</li>
+          <li><svg width="14" height="14" aria-hidden="true"><use href="#i-clock"/></svg>접수 후 24시간 내 1차 연락</li>
+          <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check-circle"/></svg>상담·방문 견적 비용 없음</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -1326,6 +1525,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <ul class="footer__list" style="margin-top:16px">
           <li class="row"><span>이메일</span><a href="mailto:hello@2degline.kr">hello@2degline.kr</a></li>
           <li class="row"><span>재능기부</span><a href="#charity">매월 무료시공 사연 접수</a></li>
+          <li class="row"><span>견적·상담</span><a href="#quote">간편 견적·상담 신청</a></li>
           <li class="row"><span>A/S</span><a href="#board">온라인 접수 바로가기</a></li>
         </ul>
       </div>
@@ -1442,6 +1642,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 
   var STORE_POSTS = '2line:as-posts:v1';
   var STORE_STORIES = '2line:charity:v1';
+  var STORE_QUOTES = '2line:quotes:v1';
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -1506,12 +1707,13 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
     var fab = $('#fab');
     if (fab) {
       var charity = $('#charity');
-      var nearCharity = charity ? (charity.getBoundingClientRect().top < window.innerHeight * 0.85) : false;
+      var cRect = charity ? charity.getBoundingClientRect() : null;
+      var nearCharity = cRect ? (cRect.top < window.innerHeight * 0.9 && cRect.bottom > window.innerHeight * 0.55) : false;
       fab.classList.toggle('is-hidden', nearCharity);
     }
 
     var current = '';
-    ['promise', 'warranty', 'board', 'charity'].forEach(function (id) {
+    ['charity', 'promise', 'warranty', 'board', 'quote'].forEach(function (id) {
       var sec = document.getElementById(id);
       if (!sec) return;
       var top = sec.getBoundingClientRect().top;
@@ -2143,6 +2345,133 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
       if (done) done.classList.remove('is-on');
       if (main) main.style.display = '';
       var sec = document.getElementById('charity');
+      if (sec) {
+        var y = sec.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  }
+
+  /* =========================================================
+     견적·상담 신청 (quote)
+     ========================================================= */
+  var qForm = $('#quoteForm');
+  var qChips = $$('#qSpaces .chip');
+  var qMsg = $('#qMsg');
+
+  function qPickedSpaces() {
+    return qChips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })
+      .map(function (c) { return c.getAttribute('data-space'); });
+  }
+
+  qChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var on = chip.getAttribute('aria-pressed') === 'true';
+      chip.setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+  });
+
+  function quoteCode() {
+    var now = new Date();
+    var rnd = String(Math.floor(Math.random() * 9000) + 1000);
+    return 'Q-' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + '-' + rnd;
+  }
+
+  if (qForm) {
+    qForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameEl = $('#qName');
+      var phoneEl = $('#qPhone');
+      var regionEl = $('#qRegion');
+      var siteEl = $('#qSite');
+      var noteEl = $('#qNote');
+      var whenEl = $('#qWhen');
+      var timeEl = $('#qTime');
+      var consentEl = $('#qConsent');
+      var name = nameEl ? nameEl.value.trim() : '';
+      var phone = phoneEl ? phoneEl.value.trim() : '';
+      var region = regionEl ? regionEl.value : '';
+      var site = siteEl ? siteEl.value.trim() : '';
+      var spaces = qPickedSpaces();
+      var note = noteEl ? noteEl.value.trim() : '';
+      var whenVal = whenEl ? whenEl.value : '일정 미정';
+      var timeVal = timeEl ? timeEl.value : '무관';
+      var consent = consentEl ? consentEl.checked : false;
+      var err = '';
+      var target = null;
+
+      if (name.length < 2) { err = '성함을 2자 이상 적어 주세요.'; target = nameEl; }
+      else if (digits(phone).length < 9) { err = '연락처를 정확히 입력해 주세요.'; target = phoneEl; }
+      else if (!region) { err = '시공 지역(시·도)을 선택해 주세요.'; target = regionEl; }
+      else if (!spaces.length) { err = '시공 공간을 하나 이상 선택해 주세요.'; target = $('#qSpaces'); }
+      else if (note.length < 5) { err = '시공 내용이나 참고사항을 5자 이상 적어 주세요.'; target = noteEl; }
+      else if (!consent) { err = '개인정보 수집·이용에 동의해 주세요.'; target = consentEl; }
+
+      if (err) {
+        if (qMsg) { qMsg.textContent = err; qMsg.classList.remove('ok'); }
+        if (target && target.focus) target.focus();
+        return;
+      }
+      if (qMsg) qMsg.textContent = '';
+
+      var code = quoteCode();
+      var now = new Date();
+
+      var sumEl = $('#quoteSummary');
+      if (sumEl) {
+        sumEl.innerHTML = '<div><span>접수 지역</span><b>' + esc(region + (site ? ' · ' + site : '')) + '</b></div>' +
+          '<div><span>시공 공간</span><b>' + esc(spaces.join(' · ')) + '</b></div>' +
+          '<div><span>방문 희망</span><b>' + esc(whenVal) + '</b></div>' +
+          '<div><span>상담 희망</span><b>' + esc(timeVal) + '</b></div>' +
+          '<div><span>접수일</span><b>' + esc(dotDate(now)) + '</b></div>';
+      }
+      var codeEl = $('#quoteCode');
+      if (codeEl) codeEl.textContent = code;
+
+      var main = $('#quoteMain');
+      var done = $('#quoteDone');
+      if (main) main.style.display = 'none';
+      if (done) done.classList.add('is-on');
+
+      var saved = store.get(STORE_QUOTES, []);
+      if (!Array.isArray(saved)) saved = [];
+      saved.unshift({
+        code: code,
+        name: name,
+        phone: phone,
+        region: region,
+        site: site,
+        spaces: spaces,
+        note: note,
+        when: whenVal,
+        time: timeVal,
+        at: now.toISOString()
+      });
+      var savedOk = store.set(STORE_QUOTES, saved);
+
+      if (qForm && qForm.reset) qForm.reset();
+      qChips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+
+      if (done && window.innerWidth <= 960) {
+        var dy = done.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: dy, behavior: 'smooth' });
+      }
+
+      toast('견적·상담 신청이 접수되었습니다', '접수번호 ' + code + ' · 담당자가 24시간 내 연락드립니다.');
+      if (!savedOk) {
+        toast('저장 공간을 사용할 수 없습니다', '이 브라우저에 신청 내용이 저장되지 않았습니다.');
+      }
+    });
+  }
+
+  var quoteReset = $('#quoteReset');
+  if (quoteReset) {
+    quoteReset.addEventListener('click', function () {
+      var main = $('#quoteMain');
+      var done = $('#quoteDone');
+      if (done) done.classList.remove('is-on');
+      if (main) main.style.display = '';
+      var sec = document.getElementById('quote');
       if (sec) {
         var y = sec.getBoundingClientRect().top + window.pageYOffset - 80;
         window.scrollTo({ top: y, behavior: 'smooth' });
