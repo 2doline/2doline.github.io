@@ -46,7 +46,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--sans);font-size:16px;line-height:1.68;
-  letter-spacing:-.012em;
+  letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
 }
@@ -659,6 +659,54 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 [data-reveal][data-delay="3"]{transition-delay:.24s}
 [data-reveal][data-delay="4"]{transition-delay:.32s}
 
+/* ---------- 13b. Photo hero & gallery ---------- */
+.hero__photo{
+  position:absolute;inset:0 0 8% 6%;border-radius:3px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.09);background:#0C0C10;
+  box-shadow:0 60px 110px -60px rgba(0,0,0,1),inset 0 0 100px rgba(0,0,0,.55);
+}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 52%;transform:scale(1.015);filter:saturate(.95) contrast(1.03) brightness(1.06)}
+.hero__photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(196deg,rgba(9,9,11,0) 30%,rgba(9,9,11,.62) 100%),
+    radial-gradient(70% 50% at 84% 6%,rgba(212,175,55,.14),transparent 62%);
+}
+.hero__photo figcaption{
+  position:absolute;left:20px;right:20px;bottom:18px;z-index:2;
+  display:flex;align-items:center;gap:11px;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(245,245,247,.68);
+}
+.hero__photo figcaption i{display:block;width:28px;height:1px;background:rgba(212,175,55,.75);flex:none}
+.hero__frame{position:absolute;inset:-13px 0 8% 6%;border:1px solid rgba(212,175,55,.2);border-radius:3px;pointer-events:none}
+
+.gallery{display:grid;grid-template-columns:1.34fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;height:clamp(400px,50vw,600px)}
+.shot{
+  position:relative;margin:0;border-radius:3px;overflow:hidden;min-height:0;
+  border:1px solid var(--line);background:#0C0C10;
+  transition:border-color .5s var(--ease);
+}
+.shot:first-child{grid-row:span 2}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease),filter .6s var(--ease);filter:saturate(.96)}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,8,0) 24%,rgba(6,6,8,.44) 66%,rgba(6,6,8,.96) 100%)}
+.shot:hover{border-color:rgba(212,175,55,.4)}
+.shot:hover img{transform:scale(1.045);filter:saturate(1.02)}
+.shot figcaption{position:absolute;left:clamp(16px,2vw,24px);right:clamp(16px,2vw,24px);bottom:clamp(15px,1.8vw,22px);z-index:2;display:grid;gap:6px;text-shadow:0 1px 16px rgba(0,0,0,.8)}
+.shot .idx{font-family:var(--mono);font-size:.58rem;letter-spacing:.26em;color:var(--gold-2)}
+.shot figcaption b{font-size:clamp(.95rem,1.15vw,1.1rem);font-weight:600;letter-spacing:-.025em;line-height:1.4}
+.shot figcaption .m{font-size:.75rem;color:rgba(245,245,247,.6)}
+.gallery__note{font-size:.72rem;color:var(--dim);line-height:1.7;margin-top:18px}
+.gallery__note b{color:var(--muted);font-weight:500}
+
+.story-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.story-tags li{
+  font-size:.8rem;color:var(--muted);padding:9px 15px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.018);
+  transition:border-color .35s var(--ease),color .35s var(--ease);
+}
+.story-tags li:hover{border-color:rgba(212,175,55,.45);color:var(--ink)}
+
 /* ---------- 14. Responsive ---------- */
 @media (max-width:1240px){
   .header-tel{display:none}
@@ -673,7 +721,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   .nav,.header-actions .btn{display:none}
   .menu-btn{display:flex}
   .hero__grid{grid-template-columns:1fr;gap:44px}
-  .hero__visual{min-height:clamp(300px,58vw,380px);order:2}
+  .hero__visual{min-height:clamp(340px,66vw,430px);order:2}
   .float-card--warranty{left:0;width:min(250px,64%)}
   .float-card--as{width:min(206px,55%)}
   .stats{grid-template-columns:1fr 1fr;gap:0}
@@ -686,6 +734,10 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   .charity,.quote{grid-template-columns:1fr;gap:22px}
   .charity-card,.quote-card{position:static}
   .story-list{grid-template-columns:1fr;gap:0}
+  .gallery{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+  .shot:first-child{grid-row:auto}
+  .shot{aspect-ratio:4/3}
+  .shot:first-child{aspect-ratio:16/11}
   .footer__grid{grid-template-columns:1fr 1fr;gap:34px}
   .footer__brand{grid-column:1 / -1}
   .fab{display:flex}
@@ -714,8 +766,9 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   .timeline li{grid-template-columns:76px 1fr;gap:10px;font-size:.78rem}
   .stats{margin-top:40px}
   .float-card{padding:12px 14px}
-  .float-card--warranty{width:74%;bottom:-2%}
-  .float-card--as{width:58%;top:4%}
+  .float-card--warranty{display:none}
+  .float-card--as{width:min(210px,64%);top:4%}
+  .hero__photo{inset:0 0 6% 4%}
   .fc-row{font-size:.66rem}
 }
 @media (max-width:400px){
@@ -776,6 +829,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#charity">무료시공</a>
       <a href="#promise">2°라인의 약속</a>
+      <a href="#gallery">시공 갤러리</a>
       <a href="#warranty">품질보증서</a>
       <a href="#board">A/S 현황</a>
       <a href="#quote">견적·상담</a>
@@ -797,9 +851,10 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="drawer__link" href="#charity">무료시공 사연 신청 <small>01</small></a>
   <a class="drawer__link" href="#promise">2°라인의 약속 <small>02</small></a>
-  <a class="drawer__link" href="#warranty">품질보증서 <small>03</small></a>
-  <a class="drawer__link" href="#board">A/S 진행 현황 <small>04</small></a>
-  <a class="drawer__link" href="#quote">견적·상담 신청 <small>05</small></a>
+  <a class="drawer__link" href="#gallery">시공 갤러리 <small>03</small></a>
+  <a class="drawer__link" href="#warranty">품질보증서 <small>04</small></a>
+  <a class="drawer__link" href="#board">A/S 진행 현황 <small>05</small></a>
+  <a class="drawer__link" href="#quote">견적·상담 신청 <small>06</small></a>
   <div class="drawer__foot">
     <a class="btn btn--gold" href="#charity">무료시공 사연 신청 <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="btn btn--ghost" href="#quote">견적·상담 요청</a>
@@ -821,9 +876,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
           <span class="line em grad-gold">끝까지 책임집니다.</span>
         </h1>
         <p class="hero__sub" data-reveal data-delay="2">
-          2°라인(이도라인)은 줄눈·코킹·방수 시공을 전국 동일한 기준으로 진행합니다.
-          모든 시공에 <strong>공식 품질보증서</strong>를 발급하고, A/S는
-          <strong>접수완료 → 처리중 → 처리완료</strong>까지 그대로 공개합니다.
+          줄눈·코킹·방수, 전국 동일 기준.
+          모든 시공에 <strong>공식 품질보증서</strong>를 발급하고 <strong>1년 무상 A/S</strong>를 보증합니다.
         </p>
         <div class="hero__cta" data-reveal data-delay="3">
           <a class="btn btn--gold" href="#charity">무료시공 사연 신청 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -838,7 +892,10 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
       </div>
 
       <div class="hero__visual" aria-hidden="true">
-        <div class="tile"></div>
+        <figure class="hero__photo">
+          <img src="assets/hero-grout.jpg" alt="" width="1402" height="1122" decoding="async">
+        </figure>
+        <span class="hero__frame"></span>
         <svg class="arc" viewBox="0 0 400 400" fill="none">
           <path d="M400 40C300 40 210 110 170 210" stroke="currentColor" stroke-width=".9" opacity=".5"/>
           <path d="M400 66C310 66 226 132 188 226" stroke="currentColor" stroke-width=".6" opacity=".3"/>
@@ -921,9 +978,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <h2 class="h2" id="charityTitle">매월 한 가구,<br><strong>사연으로 만나는 무료시공</strong></h2>
       </div>
       <p class="lede" data-reveal data-delay="1">
-        시공부터 A/S까지 끝까지 책임지는 2°라인이 매달 한 분의 공간에 정성을 나눕니다.
-        보내 주신 사연 중 매월 말 추첨으로 1가구를 선정해, 줄눈시공을 무료로 진행합니다.
-        무료시공이라도 일반 고객과 똑같이 대합니다.
+        매달 한 가구의 공간을 사연으로 만나 무료로 시공합니다.
+        무료시공이라도 같은 자재, 같은 A/S 기준으로 대합니다.
       </p>
     </div>
 
@@ -933,7 +989,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <span class="promise__no">STEP 01</span>
         <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>
         <h3>매월 사연 접수</h3>
-        <p>아래 <b>사연 신청 폼</b>으로 상시 접수합니다. 이번 달 사연은 말일까지 모이며, 한 분당 한 건만 접수됩니다.</p>
+        <p>아래 <b>사연 신청 폼</b>으로 상시 접수. 말일 마감, 1인 1건.</p>
         <span class="promise__tag">이번 달 말일 마감</span>
       </article>
 
@@ -941,7 +997,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <span class="promise__no">STEP 02</span>
         <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg>
         <h3>매월 말 1가구 선정</h3>
-        <p>접수된 사연을 담당자가 확인한 뒤 매월 말 <b>추첨으로 1가구</b>를 선정합니다. 선정되신 분께는 개별로 연락드립니다.</p>
+        <p>담당자 확인 후 매월 말 <b>추첨으로 1가구</b>. 선정되면 개별 연락드립니다.</p>
         <span class="promise__tag">선정 결과 개별 안내</span>
       </article>
 
@@ -949,7 +1005,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <span class="promise__no">STEP 03</span>
         <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
         <h3>무료 줄눈시공 · 동일 보증</h3>
-        <p>일반 고객과 같은 자재·공정으로 시공합니다. <b>공식 품질보증서 발급</b>과 <b>접수완료 → 처리중 → 처리완료</b> 3단계 A/S도 그대로 보장합니다.</p>
+        <p>일반 고객과 같은 자재·공정. <b>품질보증서 발급</b>과 <b>A/S 3단계</b>도 그대로.</p>
         <span class="promise__tag">보증서 · A/S 동일 적용</span>
       </article>
     </div>
@@ -958,37 +1014,19 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
     <div class="story-box" data-reveal>
       <div class="story-box__head">
         <h3>이런 사연을 기다립니다</h3>
-        <span class="sub">거창하지 않아도 괜찮습니다. 지금 불편한 공간을 그대로 적어 주세요.</span>
+        <span class="sub">거창하지 않아도 괜찮습니다.</span>
       </div>
-      <ul class="story-list">
-        <li>
-          <span class="k">어르신</span>
-          <span class="v"><b>혼자 사시는 어르신 댁</b>몸이 불편해 손볼 엄두를 못 내신 낡은 욕실 줄눈</span>
-        </li>
-        <li>
-          <span class="k">육아</span>
-          <span class="v"><b>아이가 있는 집</b>기어 다니는 아이 때문에 곰팡이·오염이 늘 신경 쓰이는 욕실</span>
-        </li>
-        <li>
-          <span class="k">노후</span>
-          <span class="v"><b>줄눈이 검게 변한 집</b>줄눈이 들떠서 물이 스며들고 곰팡이가 생긴 오래된 공간</span>
-        </li>
-        <li>
-          <span class="k">새 출발</span>
-          <span class="v"><b>새 보금자리</b>전세·매매로 이사했는데 줄눈부터 손보고 싶은 분</span>
-        </li>
-        <li>
-          <span class="k">사정</span>
-          <span class="v"><b>형편이 어려운 가정</b>비용 때문에 시공을 계속 미뤄 오신 분</span>
-        </li>
-        <li>
-          <span class="k">기타</span>
-          <span class="v"><b>그 밖의 사연</b>공간에 담긴 사정이 있다면 무엇이든 적어 주세요</span>
-        </li>
+      <ul class="story-tags">
+        <li>혼자 사시는 어르신 댁</li>
+        <li>아이가 있는 집</li>
+        <li>줄눈이 검게 변한 집</li>
+        <li>새 보금자리</li>
+        <li>형편이 어려운 가정</li>
+        <li>그 밖의 사연</li>
       </ul>
       <p class="pick-note">
-        선정은 <b>무작위 추첨</b>이며, 시공 일정 조율이 가능한 전국 주거 공간이 대상입니다.
-        최근 1년 내 선정되신 분은 다음 차례로 양보해 주세요. 접수된 사연은 선정 안내와 게시 목적으로만 사용합니다.
+        선정은 <b>무작위 추첨</b>. 시공 일정 조율이 가능한 전국 주거 공간이 대상이며,
+        최근 1년 내 선정되신 분은 다음 차례로 양보해 주세요.
       </p>
     </div>
 
@@ -1075,8 +1113,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
             사연 보내기 <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
           </button>
           <p class="pick-note">
-            지금은 파일 한 장으로 만든 시연용 페이지입니다. 제출한 사연은 <b>이 브라우저에만 저장</b>되며,
-            실제 접수·추첨은 정식 홈페이지 오픈 시 서버로 연결됩니다.
+            지금은 시연용 페이지입니다. 제출한 사연은 <b>이 브라우저에만 저장</b>되고,
+            실제 접수·추첨은 정식 오픈 시 서버로 연결됩니다.
           </p>
         </div>
       </form>
@@ -1106,9 +1144,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
             </div>
             <p class="q">“아이가 기어 다니는 집이라 욕실 줄눈 곰팡이가 늘 신경 쓰였어요. 혼자서는 엄두가 안 났는데, 이번에 정말 깨끗해졌습니다.”</p>
             <p class="story-sample__meta">
-              <b>경기 수원시 · 육아 가정</b><br>
-              공용 욕실 줄눈 무료 시공 · 품질보증서 발급 · A/S 3단계 적용<br>
-              위 사례는 화면 구성을 보여 드리기 위한 <b>예시</b>입니다. 실제 선정 사례가 확정되면 이 자리에 교체합니다.
+              <b>경기 수원시 · 육아 가정</b> · 공용 욕실 무료 시공<br>
+              화면 구성을 위한 예시입니다. 실제 선정 사례가 확정되면 교체합니다.
             </p>
           </div>
         </div>
@@ -1141,8 +1178,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <h2 class="h2" id="promiseTitle">잘하는 시공은 기본,<br><strong>2°라인만의 3가지 약속</strong></h2>
       </div>
       <p class="lede" data-reveal data-delay="1">
-        줄눈은 한 번 시공하면 몇 년을 쓰는 마감입니다. 그래서 2°라인은 시공 이후의 일까지
-        브랜드의 일부로 봅니다. 보증서, 공개된 A/S 기록, 전국 동일 기준 — 세 가지로 약속을 지킵니다.
+        줄눈은 한 번 시공하면 몇 년을 쓰는 마감. 그래서 시공 이후의 일까지 책임집니다.
       </p>
     </div>
 
@@ -1151,7 +1187,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <span class="promise__no">PROMISE 01</span>
         <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>
         <h3>공식 품질보증서 발급</h3>
-        <p>모든 시공에 고유 보증번호가 담긴 공식 품질보증서를 발급합니다. 시공 부위와 사용 자재, 보증 기간을 문서로 남겨 <b>1년 무상 A/S</b>를 보증합니다.</p>
+        <p>고유 보증번호가 담긴 공식 품질보증서. 시공 부위·자재·기간을 문서로 남기고 <b>1년 무상 A/S</b>를 보증합니다.</p>
         <span class="promise__tag">보증번호로 언제든 확인</span>
       </article>
 
@@ -1159,7 +1195,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <span class="promise__no">PROMISE 02</span>
         <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg>
         <h3>고객의 소리 · A/S 투명 공개</h3>
-        <p>접수완료 → 처리중 → 처리완료. 모든 A/S를 게시판에 그대로 공개합니다. 잘된 점만이 아니라 <b>보완한 기록까지</b> 남기기 때문에, 맡기기 전에 확인할 수 있습니다.</p>
+        <p>접수완료 → 처리중 → 처리완료. 잘된 점뿐 아니라 <b>보완한 기록까지</b> 게시판에 공개합니다.</p>
         <span class="promise__tag">실시간 진행 현황 공개</span>
       </article>
 
@@ -1167,10 +1203,58 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <span class="promise__no">PROMISE 03</span>
         <svg class="promise__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
         <h3>전국 동일 기준 책임 시공</h3>
-        <p>서울이든 제주든 같은 자재, 같은 공정, 같은 마감 기준. 지역에 따른 <b>추가 요금 없이</b> 동일한 조건으로 시공하고 책임집니다.</p>
+        <p>서울이든 제주든 같은 자재·공정·마감. 지역에 따른 <b>추가 요금 없이</b> 동일한 조건으로 시공합니다.</p>
         <span class="promise__tag">17개 시·도 직영 시공</span>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section section-line" id="gallery" aria-labelledby="galleryTitle">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <span class="eyebrow"><span class="num">03</span> Signature Work</span>
+        <h2 class="h2" id="galleryTitle">줄눈 하나로,<br><strong>공간의 인상</strong>이 바뀝니다</h2>
+      </div>
+      <p class="lede" data-reveal data-delay="1">
+        욕실, 주방, 현관. 같은 기준으로 마감한 공간들.
+      </p>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot" data-reveal>
+        <img src="assets/gallery-bath.jpg" alt="호텔식 욕실의 바닥과 벽면 포세린 타일 줄눈 시공 완료 모습" width="1448" height="1086" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="idx">01 · Bathroom</span>
+          <b>호텔식 욕실</b>
+          <span class="m">포세린 타일 · 줄눈 교체 · 항균 코팅</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot" data-reveal data-delay="1">
+        <img src="assets/gallery-kitchen.jpg" alt="모던 주방 상판과 벽면 타일의 실리콘·줄눈 마감 모습" width="1536" height="1024" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="idx">02 · Kitchen</span>
+          <b>주방 · 상판 코킹</b>
+          <span class="m">실리콘 마감 · 곰팡이 방지</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot" data-reveal data-delay="2">
+        <img src="assets/gallery-entrance.jpg" alt="아파트 현관 대리석 느낌 포세린 타일 바닥 줄눈 시공 클로즈업" width="1536" height="1024" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="idx">03 · Entrance</span>
+          <b>아파트 현관</b>
+          <span class="m">대리석 느낌 포세린 · 줄눈 보수</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <p class="gallery__note" data-reveal>
+      <b>※</b> 위 사진은 개편 시안을 위한 연출 컷입니다. 실제 시공 사례 사진으로 교체될 예정입니다.
+    </p>
   </div>
 </section>
 
@@ -1179,25 +1263,24 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   <div class="container">
     <div class="warranty">
       <div>
-        <span class="eyebrow" data-reveal><span class="num">03</span> Warranty</span>
+        <span class="eyebrow" data-reveal><span class="num">04</span> Warranty</span>
         <h2 class="h2" id="warrantyTitle" data-reveal data-delay="1">시공이 끝나도,<br><strong>보증은 시작</strong>됩니다</h2>
         <p class="lede" data-reveal data-delay="2">
-          구두 약속이 아니라 문서로 남깁니다. 고객 한 분 한 분에게 고유 보증번호를 발급하고,
-          보증 기간 안의 하자는 비용 없이 다시 책임집니다.
+          구두 약속이 아니라 문서로 남깁니다. 보증 기간 안의 하자는 비용 없이 다시 책임집니다.
         </p>
 
         <ul class="warranty__points" data-reveal data-delay="3">
           <li>
             <span class="k">NO.</span>
-            <span class="v"><b>보증번호로 확인</b>시공 부위·자재·시공일·보증 기간을 명시한 보증번호를 발급합니다.</span>
+            <span class="v"><b>보증번호로 확인</b>시공 부위·자재·일자·보증 기간을 명시합니다.</span>
           </li>
           <li>
             <span class="k">1YEAR</span>
-            <span class="v"><b>1년 무상 A/S</b>보증 기간 내 하자는 재시공 또는 보수로 처리하며, 비용을 받지 않습니다.</span>
+            <span class="v"><b>1년 무상 A/S</b>보증 기간 내 하자는 재시공·보수로 처리합니다. 비용 없음.</span>
           </li>
           <li>
             <span class="k">NATION</span>
-            <span class="v"><b>전국 어디서나</b>본사 고객센터 한 곳에서 접수하면 해당 지역 담당자가 방문합니다.</span>
+            <span class="v"><b>전국 어디서나</b>본사 고객센터 한 곳에서 접수하면 지역 담당자가 방문합니다.</span>
           </li>
         </ul>
 
@@ -1273,12 +1356,11 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   <div class="container">
     <div class="section-head section-head--split">
       <div data-reveal>
-        <span class="eyebrow"><span class="num">04</span> Transparent A/S</span>
+        <span class="eyebrow"><span class="num">05</span> Transparent A/S</span>
         <h2 class="h2" id="boardTitle">고객의 소리,<br><strong>숨김 없이</strong> 공개합니다</h2>
       </div>
       <p class="lede" data-reveal data-delay="1">
-        다른 곳은 잘된 시공만 보여줍니다. 2°라인은 A/S가 들어온 순간부터 완료되는 순간까지
-        전부 게시합니다. 지금 이 시간에도 몇 건이 움직이고 있습니다.
+        A/S가 들어온 순간부터 완료까지 전부 게시합니다. 지금 이 시간에도 몇 건이 움직이고 있습니다.
       </p>
     </div>
 
@@ -1300,8 +1382,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 
     <div class="board__foot">
       <p class="board__note">
-        게시된 사례는 실제 시공·A/S 기록을 바탕으로 개인정보를 비식별 처리한 예시입니다.
-        접수된 고객의 소리는 접수 순서대로 공개되며, 진행 단계는 담당자 확인 후 갱신됩니다.
+        게시된 사례는 실제 기록을 비식별 처리한 예시입니다. 접수 순서대로 공개되고,
+        진행 단계는 담당자 확인 후 갱신됩니다.
       </p>
       <a class="post__link" href="#charity">매월 무료시공 재능기부 보기 <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
@@ -1314,12 +1396,11 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   <div class="container">
     <div class="section-head section-head--split">
       <div data-reveal>
-        <span class="eyebrow"><span class="num">05</span> Estimate &amp; Consult</span>
+        <span class="eyebrow"><span class="num">06</span> Estimate &amp; Consult</span>
         <h2 class="h2" id="quoteTitle">공사 전에,<br><strong>정확한 견적부터</strong></h2>
       </div>
       <p class="lede" data-reveal data-delay="1">
-        시공할 공간과 지금 상태를 알려 주시면 담당자가 확인 후 24시간 안에 연락드립니다.
-        방문 견적은 무료이고, 견적을 받은 뒤 진행하지 않으셔도 비용은 없습니다.
+        공간과 지금 상태를 알려주시면 24시간 내 연락드립니다. 방문 견적은 무료입니다.
       </p>
     </div>
 
@@ -1438,8 +1519,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
             견적·상담 신청 <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
           </button>
           <p class="pick-note">
-            무료시공(재능기부) 사연 신청과는 별개입니다. 일반 시공 견적·상담은 이 폼으로 접수해 주세요.
-            지금은 파일 한 장으로 만든 시연용 페이지라, 신청 내용은 <b>이 브라우저에만 저장</b>됩니다.
+            일반 시공 견적·상담은 이 폼으로 접수해 주세요. 지금은 시연용 페이지라
+            신청 내용은 <b>이 브라우저에만 저장</b>됩니다.
           </p>
         </div>
       </form>
@@ -1463,9 +1544,9 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
           </div>
 
           <ol class="quote-steps">
-            <li><span class="n">01</span><span class="v"><b>상담 접수</b>공간과 시공 내용을 남겨 주시면 담당자가 확인합니다.</span></li>
+            <li><span class="n">01</span><span class="v"><b>상담 접수</b>공간과 시공 내용을 남겨 주세요.</span></li>
             <li><span class="n">02</span><span class="v"><b>방문 · 현장 확인</b>줄눈 상태와 면적을 실측합니다. 방문 비용은 없습니다.</span></li>
-            <li><span class="n">03</span><span class="v"><b>견적서 안내</b>자재와 공정을 정리한 견적서를 보내 드립니다. 진행 여부는 그 뒤에 정하셔도 됩니다.</span></li>
+            <li><span class="n">03</span><span class="v"><b>견적서 안내</b>자재·공정을 정리한 견적서를 보내 드립니다. 진행 여부는 그 뒤에 정하셔도 됩니다.</span></li>
           </ol>
 
           <p class="quote-note">
