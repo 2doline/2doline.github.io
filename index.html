@@ -581,6 +581,63 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .done-summary div:last-child{border-bottom:0}
 .done-summary b{color:var(--ink);font-weight:500;text-align:right}
 
+/* ---------- 10c. Price (가격표) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.price-wrap{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,#141418,#0C0C10);overflow:hidden}
+.price-table{width:100%;border-collapse:collapse;text-align:center;font-size:.88rem}
+.price-table thead th{font-family:var(--mono);font-size:.64rem;font-weight:400;letter-spacing:.16em;color:var(--dim);background:rgba(255,255,255,.022);padding:12px 10px;line-height:1.55;border-bottom:1px solid var(--line);vertical-align:middle}
+.price-table thead th.pt-col-pkg{text-align:left;padding-left:26px;color:var(--muted)}
+.price-table thead th.pt-group--price{color:var(--gold-2)}
+.pt-crit{display:inline-block;margin-left:7px;padding:2px 8px;border:1px solid rgba(212,175,55,.32);border-radius:999px;font-size:.55rem;letter-spacing:.12em;color:var(--gold-2);vertical-align:1px}
+.price-table thead th.pt-kera-head{color:var(--gold-2);background:rgba(212,175,55,.06)}
+.price-table th.pt-poly-head,.price-table td.pt-poly{border-left:1px solid var(--line)}
+.price-table tbody th,.price-table tbody td{padding:18px 10px;border-bottom:1px solid var(--line);vertical-align:middle;transition:background .3s var(--ease)}
+.price-table tbody tr:last-child th,.price-table tbody tr:last-child td{border-bottom:0}
+.price-table tbody tr:hover th,.price-table tbody tr:hover td{background:rgba(255,255,255,.022)}
+.price-table tbody tr:hover td.pt-kera{background:rgba(212,175,55,.075)}
+.price-table th.pt-pkg{text-align:left;padding:18px 14px 18px 26px;min-width:180px}
+.pt-name{display:block;font-size:.98rem;font-weight:600;letter-spacing:-.015em;color:var(--ink);line-height:1.4}
+.pt-sub{display:block;margin-top:5px;font-size:.74rem;font-weight:400;color:var(--dim);line-height:1.55}
+.pt-scope{min-width:62px}
+.pt-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(212,175,55,.36);background:rgba(212,175,55,.13);color:var(--gold-2)}
+.pt-mark svg{width:12px;height:12px}
+.pt-mark--off{border-color:var(--line);background:none;color:#4A4A55;font-family:var(--mono);font-size:.8rem;line-height:1}
+.pt-state{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pt-price{font-family:var(--serif);font-size:clamp(1.06rem,1.3vw,1.25rem);letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.pt-price em{font-style:normal;font-family:var(--sans);font-size:.66em;font-weight:500;color:var(--gold-2);margin-left:2px;letter-spacing:.01em}
+td.pt-kera{background:rgba(212,175,55,.05)}
+td.pt-kera.pt-price{color:var(--gold-2)}
+.price-foot{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:22px}
+.price-notes{display:flex;flex-wrap:wrap;gap:10px}
+.price-note{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px dashed rgba(212,175,55,.32);border-radius:2px;background:rgba(212,175,55,.05);font-size:.8rem;color:var(--muted);line-height:1.5}
+.price-note svg{color:var(--gold);flex:none}
+.price-note b{color:var(--ink);font-weight:600}
+@media (max-width:960px){
+  .price-wrap{border:0;border-radius:0;background:none;overflow:visible}
+  .price-table{display:block;text-align:left}
+  .price-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .price-table tbody{display:grid;gap:12px}
+  .price-table tbody tr{display:block;padding:0 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,#141418,#0C0C10)}
+  .price-table tbody th,.price-table tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;text-align:right;border-bottom:1px solid rgba(255,255,255,.06)}
+  .price-table tbody tr:hover th,.price-table tbody tr:hover td{background:none}
+  .price-table tbody th.pt-pkg{display:block;text-align:left;padding:17px 0 14px;min-width:0;border-bottom:1px solid var(--line)}
+  .price-table tbody tr:hover th.pt-pkg{background:none}
+  .pt-name{font-size:1.02rem}
+  .pt-sub{margin-top:4px}
+  .price-table tbody td::before{content:attr(data-label);flex:1;font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0;color:var(--dim);text-align:left;white-space:normal;line-height:1.5}
+  .price-table tbody td.pt-scope{min-width:0}
+  .pt-state{position:static;width:auto;height:auto;margin:0 0 0 8px;padding:0;overflow:visible;clip:auto;white-space:nowrap;font-size:.78rem;font-weight:500;color:var(--gold-2)}
+  .pt-no .pt-state{color:var(--dim);font-weight:400}
+  .pt-no .pt-mark{display:none}
+  .price-table tbody td.pt-price{font-size:1.18rem}
+  .price-table tbody td.pt-poly{border-left:0}
+  .price-table tbody td.pt-kera{margin:0 -18px;padding:12px 18px 14px;background:rgba(212,175,55,.06);border-bottom:0;border-radius:0 0 3px 3px}
+  .price-table tbody tr:hover td.pt-kera{background:rgba(212,175,55,.06)}
+  .price-table tbody td.pt-kera::before{color:var(--gold-2)}
+  .price-foot{margin-top:18px}
+  .price-foot .btn{width:100%}
+}
+
 /* ---------- 11. Footer ---------- */
 .footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#0A0A0D,#08080A);padding-top:clamp(52px,6vw,76px)}
 .footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px}
@@ -832,6 +889,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
       <a href="#gallery">시공 갤러리</a>
       <a href="#warranty">품질보증서</a>
       <a href="#board">A/S 현황</a>
+      <a href="#price">가격표</a>
       <a href="#quote">견적·상담</a>
     </nav>
 
@@ -854,7 +912,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   <a class="drawer__link" href="#gallery">시공 갤러리 <small>03</small></a>
   <a class="drawer__link" href="#warranty">품질보증서 <small>04</small></a>
   <a class="drawer__link" href="#board">A/S 진행 현황 <small>05</small></a>
-  <a class="drawer__link" href="#quote">견적·상담 신청 <small>06</small></a>
+  <a class="drawer__link" href="#price">가격표 <small>06</small></a>
+  <a class="drawer__link" href="#quote">견적·상담 신청 <small>07</small></a>
   <div class="drawer__foot">
     <a class="btn btn--gold" href="#charity">무료시공 사연 신청 <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="btn btn--ghost" href="#quote">견적·상담 요청</a>
@@ -1390,13 +1449,94 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   </div>
 </section>
 
+<!-- ============ PRICE (가격표) ============ -->
+<section class="section section-line" id="price" aria-labelledby="priceTitle">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <span class="eyebrow"><span class="num">06</span> Price Guide</span>
+        <h2 class="h2" id="priceTitle">필요한 만큼 고르는,<br><strong>패키지 가격표</strong></h2>
+      </div>
+      <p class="lede" data-reveal data-delay="1">
+        신축 기준 대표 패키지 가격입니다. 포함 범위와 자재를 나란히 비교해 보시고, 상세 견적은 견적·상담으로 이어집니다.
+      </p>
+    </div>
+
+    <div class="price-wrap" data-reveal>
+      <table class="price-table">
+        <caption class="sr-only">신축 기준 패키지별 포함 시공 범위와 폴리우레아·케라폭시 가격표</caption>
+        <thead>
+          <tr>
+            <th scope="col" rowspan="2" class="pt-col-pkg">패키지</th>
+            <th scope="colgroup" colspan="4" class="pt-group">포함 시공 범위</th>
+            <th scope="colgroup" colspan="2" class="pt-group pt-group--price">가격<span class="pt-crit">신축 기준</span></th>
+          </tr>
+          <tr>
+            <th scope="col">현관</th>
+            <th scope="col">욕실 바닥 2곳</th>
+            <th scope="col">실리콘</th>
+            <th scope="col">벽면</th>
+            <th scope="col" class="pt-poly-head">폴리우레아</th>
+            <th scope="col" class="pt-kera-head">케라폭시</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="pt-pkg">
+              <span class="pt-name">기본 패키지</span>
+              <span class="pt-sub">현관 · 욕실 바닥 2곳 (공용, 부부욕실)</span>
+            </th>
+            <td class="pt-scope pt-yes" data-label="현관"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-yes" data-label="욕실 바닥 2곳"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-no" data-label="실리콘"><span class="pt-mark pt-mark--off" aria-hidden="true">–</span><span class="pt-state">미포함</span></td>
+            <td class="pt-scope pt-no" data-label="벽면"><span class="pt-mark pt-mark--off" aria-hidden="true">–</span><span class="pt-state">미포함</span></td>
+            <td class="pt-price pt-poly" data-label="신축 기준 폴리우레아">20<em>만원</em></td>
+            <td class="pt-price pt-kera" data-label="신축 기준 케라폭시">40~50<em>만원</em></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pt-pkg">
+              <span class="pt-name">패키지 1</span>
+              <span class="pt-sub">기본 + 실리콘</span>
+            </th>
+            <td class="pt-scope pt-yes" data-label="현관"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-yes" data-label="욕실 바닥 2곳"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-yes" data-label="실리콘"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-no" data-label="벽면"><span class="pt-mark pt-mark--off" aria-hidden="true">–</span><span class="pt-state">미포함</span></td>
+            <td class="pt-price pt-poly" data-label="신축 기준 폴리우레아">25<em>만원</em></td>
+            <td class="pt-price pt-kera" data-label="신축 기준 케라폭시">40~50<em>만원</em></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pt-pkg">
+              <span class="pt-name">패키지 2</span>
+              <span class="pt-sub">패키지 1 + 벽면</span>
+            </th>
+            <td class="pt-scope pt-yes" data-label="현관"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-yes" data-label="욕실 바닥 2곳"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-yes" data-label="실리콘"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-scope pt-yes" data-label="벽면"><span class="pt-mark"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span class="pt-state">포함</span></td>
+            <td class="pt-price pt-poly" data-label="신축 기준 폴리우레아">30~45<em>만원</em></td>
+            <td class="pt-price pt-kera" data-label="신축 기준 케라폭시">75~80<em>만원</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="price-foot" data-reveal>
+      <ul class="price-notes">
+        <li class="price-note"><svg width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg><span><b>구축</b>은 별도 문의</span></li>
+        <li class="price-note"><svg width="14" height="14" aria-hidden="true"><use href="#i-doc"/></svg><span><b>베란다, 세탁실</b> 별도 협의</span></li>
+      </ul>
+      <a class="btn btn--gold btn--sm" href="#quote">견적·상담 신청 <svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
 
 <!-- ============ QUOTE (견적·상담) ============ -->
 <section class="section section-line" id="quote" aria-labelledby="quoteTitle">
   <div class="container">
     <div class="section-head section-head--split">
       <div data-reveal>
-        <span class="eyebrow"><span class="num">06</span> Estimate &amp; Consult</span>
+        <span class="eyebrow"><span class="num">07</span> Estimate &amp; Consult</span>
         <h2 class="h2" id="quoteTitle">공사 전에,<br><strong>정확한 견적부터</strong></h2>
       </div>
       <p class="lede" data-reveal data-delay="1">
@@ -1606,6 +1746,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
         <ul class="footer__list" style="margin-top:16px">
           <li class="row"><span>이메일</span><a href="mailto:hello@2degline.kr">hello@2degline.kr</a></li>
           <li class="row"><span>재능기부</span><a href="#charity">매월 무료시공 사연 접수</a></li>
+          <li class="row"><span>가격표</span><a href="#price">신축 기준 패키지 가격표</a></li>
           <li class="row"><span>견적·상담</span><a href="#quote">간편 견적·상담 신청</a></li>
           <li class="row"><span>A/S</span><a href="#board">온라인 접수 바로가기</a></li>
         </ul>
@@ -1794,7 +1935,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
     }
 
     var current = '';
-    ['charity', 'promise', 'warranty', 'board', 'quote'].forEach(function (id) {
+    ['charity', 'promise', 'gallery', 'warranty', 'board', 'price', 'quote'].forEach(function (id) {
       var sec = document.getElementById(id);
       if (!sec) return;
       var top = sec.getBoundingClientRect().top;
