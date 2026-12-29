@@ -148,14 +148,14 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
   backdrop-filter:saturate(160%) blur(18px);
   border-bottom-color:var(--line);
 }
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--header-h)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header-h)}
 .brand{display:flex;align-items:center;gap:13px;color:var(--ink)}
 .brand__mark{width:34px;height:34px;flex:none;color:var(--gold)}
 .brand__type{display:flex;flex-direction:column;line-height:1.1}
 .brand__word{font-family:var(--serif);font-size:1.28rem;letter-spacing:.14em;font-weight:500}
 .brand__word sup{font-size:.5em;top:-.28em;position:relative;letter-spacing:0}
 .brand__sub{font-size:.68rem;font-weight:600;letter-spacing:.18em;line-height:1.35;color:var(--dim);margin-top:4px;text-transform:uppercase}
-.nav{display:flex;align-items:center;gap:36px}
+.nav{display:flex;align-items:center;gap:28px}
 .nav a{
   position:relative;font-size:.87rem;font-weight:500;color:var(--muted);
   padding:6px 0;white-space:nowrap;transition:color .3s var(--ease);
@@ -167,8 +167,8 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 }
 .nav a:hover,.nav a.is-active{color:var(--ink)}
 .nav a:hover::after,.nav a.is-active::after{transform:scaleX(1)}
-.header-actions{display:flex;align-items:center;gap:18px}
-.header-tel{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.84rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
+.header-actions{display:flex;align-items:center;gap:14px}
+.header-tel{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.84rem;font-weight:500;color:var(--muted);letter-spacing:.02em;white-space:nowrap;flex:none}
 .header-tel svg{color:var(--gold)}
 .menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line-2);border-radius:2px;color:var(--ink)}
 .menu-btn span{display:block;width:18px;height:1px;background:currentColor;position:relative;transition:transform .35s var(--ease),background .3s}
