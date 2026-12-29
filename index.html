@@ -225,6 +225,23 @@ section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .hero__notes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:26px;color:var(--dim);font-size:.8rem;font-weight:500}
 .hero__notes li{display:flex;align-items:center;gap:7px}
 .hero__notes svg{color:var(--gold);flex:none}
+.hero__nw{white-space:nowrap}
+.hero__sub-meta{display:block;margin-top:8px;color:var(--dim);font-size:.86em;font-weight:500;letter-spacing:0}
+
+/* hero: CEO signature block */
+.hero__ceo{display:flex;align-items:center;gap:14px;margin-top:26px}
+.hero__ceo-photo{
+  display:block;width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;position:relative;
+  border:1.5px solid rgba(212,175,106,.65);background:#141419;
+  box-shadow:0 0 0 4px rgba(212,175,55,.08),0 16px 34px -16px rgba(0,0,0,.95);
+}
+.hero__ceo-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:50%;filter:brightness(.95) saturate(.94) contrast(1.02)}
+.hero__ceo-photo::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(9,9,11,.16),inset 0 -10px 14px -10px rgba(9,9,11,.3)}
+.hero__ceo-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hero__ceo-name{font-size:1.02rem;font-weight:600;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.hero__ceo-name span{color:var(--gold-2);font-weight:500;margin-left:1px}
+.hero__ceo-tag{font-size:.8rem;font-weight:500;line-height:1.5;letter-spacing:0;color:var(--dim)}
+.hero__ceo + .hero__cta{margin-top:28px}
 
 /* hero visual: tile panel + floating cards */
 .hero__visual{position:relative;min-height:clamp(360px,44vw,520px)}
@@ -932,13 +949,24 @@ td.pt-kera.pt-price{color:var(--gold-2)}
       <div class="hero__copy">
         <span class="badge" data-reveal><span class="dot"></span>전국 직영 시공 · 1년 무상 A/S 보증</span>
         <h1 id="heroTitle" data-reveal data-delay="1">
-          <span class="line">정교하게 시공하고,</span>
-          <span class="line em grad-gold">끝까지 책임집니다.</span>
+          <span class="line">언제까지,</span>
+          <span class="line">잘 나온 사진만 보고</span>
+          <span class="line em grad-gold">결정하시겠습니까?</span>
         </h1>
         <p class="hero__sub" data-reveal data-delay="2">
-          줄눈·코킹·방수, 전국 동일 기준.
-          모든 시공에 <strong>공식 품질보증서</strong>를 발급하고 <strong>1년 무상 A/S</strong>를 보증합니다.
+          <strong>2°라인(이도라인)</strong>은 대표의 이름과 얼굴을 걸고<br>
+          <span class="hero__nw">책임 시공과</span> <span class="hero__nw">끝까지 가는</span> <span class="hero__nw"><strong>책임 A/S</strong>를 약속합니다.</span>
+          <span class="hero__sub-meta">줄눈·코킹·방수 · 모든 시공 공식 품질보증서 발급 <span class="hero__nw">· 1년 무상 A/S</span></span>
         </p>
+        <div class="hero__ceo" data-reveal data-delay="3">
+          <span class="hero__ceo-photo">
+            <img src="assets/ceo-profile.jpg" alt="2°라인 대표 장서율(이도)" width="64" height="64" decoding="async">
+          </span>
+          <span class="hero__ceo-text">
+            <span class="hero__ceo-name">대표 장서율<span>(이도)</span></span>
+            <span class="hero__ceo-tag"><span class="hero__nw">이름과 얼굴을 건 책임 시공 ·</span> <span class="hero__nw">책임 A/S</span></span>
+          </span>
+        </div>
         <div class="hero__cta" data-reveal data-delay="3">
           <a class="btn btn--gold" href="#charity">무료시공 사연 신청 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost" href="#quote">견적·상담 요청</a>
